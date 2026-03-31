@@ -155,17 +155,28 @@ const DATA={puestos:[
 {id:"rep",name:"Reportes",objective:"Emisión reportes",formula:"(Emitidos/Prog.)×100",meta:100,actual:100,unit:"%",inv:false,ch:[{m:"Mar",v:100}],info:"2/2 reportes."}
 ]},
 {id:"ac1",puesto:"Asist. Contable 1",area:"Contabilidad",indicadores:[
-{id:"rc",name:"Reg. Compras",objective:"Tiempo registro",formula:"Prom días",meta:3,actual:0,unit:" días",inv:true,ch:[{m:"Mar",v:0}],info:"0 días. Meta ≤3. CUMPLE."},
-{id:"rv",name:"Reg. Ventas",objective:"Tiempo registro ventas",formula:"Prom días",meta:2,actual:0,unit:" días",inv:true,ch:[{m:"Mar",v:0}],info:"0 días. Meta ≤2. CUMPLE."},
-{id:"err",name:"Errores Registro",objective:"Errores bajo control",formula:"(Errores/Total)×100",meta:1,actual:1.5,unit:"%",inv:true,ch:[{m:"Mar",v:2},{m:"Abr",v:1}],info:"Prom 1.5%. Meta ≤1%. NO CUMPLE."},
-{id:"sust",name:"Sustentos",objective:"Comprobantes completos",formula:"%",meta:100,actual:0,unit:"%",inv:false,info:"Pendiente."},
-{id:"lib",name:"Libros Electr.",objective:"Envío libros",formula:"%",meta:100,actual:0,unit:"%",inv:false,info:"Pendiente."}
+{id:"rc",name:"Reg. Compras",objective:"Tiempo registro compras",formula:"Días prom. compras = N∑(FechaRegistro−FechaEmisión)",meta:3,actual:8.91,unit:" días",inv:true,ch:[{m:"Feb",v:8.91}],info:"Feb: 1914 registros, promedio 8.91 días. Meta ≤3 días. NO CUMPLE.",
+distrib:[{rango:"0-3 días (En meta)",cant:938,pct:49},{rango:"4-7 días",cant:139,pct:7.3},{rango:"8-15 días",cant:303,pct:15.8},{rango:"16-30 días",cant:528,pct:27.6},{rango:">30 días",cant:6,pct:0.3}],
+resumen:"938 registros dentro de meta (49%) vs 976 fuera de meta (51%). Principal problema: 528 registros con 16-30 días de atraso."},
+{id:"rv",name:"Reg. Ventas",objective:"Tiempo registro ventas",formula:"Días prom. ventas = N∑(FechaRegistro−FechaEmisión)",meta:2,actual:1.40,unit:" días",inv:true,ch:[{m:"Ene",v:1.43},{m:"Feb",v:1.36}],info:"Ene: 175 reg (1.43 días). Feb: 147 reg (1.36 días). Prom: 1.40 días. Meta ≤2. CUMPLE.",
+distrib:[{rango:"0-2 días (En meta)",cant:322,pct:100},{rango:">2 días",cant:0,pct:0}],
+resumen:"322/322 registros dentro de meta (100%). Excelente cumplimiento."},
+{id:"err",name:"Errores Registro",objective:"Errores bajo control",formula:"Errores % = (#Reg. con error / #Reg. totales) ×100",meta:1,actual:0.89,unit:"%",inv:true,ch:[{m:"Ene",v:0.19},{m:"Feb",v:1.77}],info:"Ene: 2/1066 (0.19%). Feb: 15/848 (1.77%). Total: 17/1914 = 0.89%. Meta ≤1%. CUMPLE.",
+errDet:[{mes:"Ene",fecha:"08/01",doc:"F001-7814",razon:"Publicidad Diaz S.A.C.",err:1},{mes:"Ene",fecha:"08/01",doc:"F001-7819",razon:"Publicidad Diaz S.A.C.",err:1},{mes:"Feb",fecha:"03/02",doc:"F001-6657",razon:"Camed Comunicaciones",err:1},{mes:"Feb",fecha:"03/02",doc:"F001-6658",razon:"Camed Comunicaciones",err:1},{mes:"Feb",fecha:"04/02",doc:"F001-90788",razon:"Distrib. Perfomaq",err:1},{mes:"Feb",fecha:"06/02",doc:"F040-605443",razon:"La Positiva S.A.",err:1},{mes:"Feb",fecha:"06/02",doc:"F040-605444",razon:"La Positiva S.A.",err:1},{mes:"Feb",fecha:"06/02",doc:"F040-784531",razon:"La Positiva Vida Seguros",err:1},{mes:"Feb",fecha:"06/02",doc:"F040-784532",razon:"La Positiva Vida Seguros",err:1},{mes:"Feb",fecha:"06/02",doc:"F040-784533",razon:"La Positiva Vida Seguros",err:1}],
+resumen:"17 errores de 1914 registros. Feb concentra 15 errores (88%), principalmente La Positiva (5 errores) y Camed (2)."},
+{id:"sust",name:"Sustentos Completos",objective:"Comprobantes con sustento",formula:"Sustentos % = (#Comprob. completos / #Comprob. totales) ×100",meta:100,actual:0,unit:"%",inv:false,info:"Sin datos registrados. Pendiente de carga."},
+{id:"lib",name:"Libros Electrónicos",objective:"Envío libros obligatorios",formula:"Libros % = (#Libros enviados / #Libros obligatorios) ×100",meta:100,actual:100,unit:"%",inv:false,ch:[{m:"Ene",v:100},{m:"Feb",v:0},{m:"Mar",v:0}],info:"Ene: 2/2 enviados (100%). Feb-Mar: sin envío aún. Meta 100%."}
 ]},
 {id:"ac2",puesto:"Asist. Contable 2",area:"Contabilidad",indicadores:[
-{id:"cb",name:"Concil. Bancarias",objective:"Cuentas conciliadas",formula:"%",meta:100,actual:0,unit:"%",inv:false,info:"Pendiente."},
-{id:"dnc",name:"Dif. No Conciliadas",objective:"Diferencias",formula:"%",meta:1,actual:0,unit:"%",inv:true,info:"0%. CUMPLE."},
-{id:"cc",name:"Cuentas al Cierre",objective:"Conciliación mensual",formula:"%",meta:100,actual:0,unit:"%",inv:false,info:"Pendiente."},
-{id:"ro",name:"Reportes Oportunos",objective:"Entrega oportuna",formula:"%",meta:100,actual:0,unit:"%",inv:false,info:"Pendiente."}
+{id:"cb",name:"Concil. Bancarias",objective:"Cuentas conciliadas",formula:"(#Cuentas conciliadas / #Cuentas totales) ×100",meta:100,actual:99.13,unit:"%",inv:false,ch:[{m:"Mar",v:99.13}],info:"340 de 343 cuentas conciliadas (99.13%). 3 no conciliadas. Meta 100%.",
+noConc:[{fecha:"20/03",op:"01360795",ref:"No encontrado",monto:-150},{fecha:"20/03",op:"04008817",ref:"No encontrado",monto:-97.72},{fecha:"23/03",op:"00248625",ref:"No encontrado",monto:-2703.31}],
+resumen:"3 operaciones no conciliadas por S/ -2,951.03 total. Todas con obs. 'NO ENCONTRADO'. Monto mayor: S/ -2,703.31 (23/03)."},
+{id:"dnc",name:"Dif. No Conciliadas",objective:"Diferencias bajo control",formula:"(MontoDifNoConciliado / MontoTotalMov) ×100",meta:1,actual:0.87,unit:"%",inv:true,ch:[{m:"Mar",v:0.87}],info:"3 diferencias de 343 movimientos (0.87%). Meta ≤1%. CUMPLE.",
+resumen:"Las 3 diferencias coinciden con las operaciones no conciliadas: S/ -150, S/ -97.72 y S/ -2,703.31."},
+{id:"cc",name:"Cuentas al Cierre",objective:"Conciliación al cierre mensual",formula:"(#Cuentas conciliadas cierre / #Cuentas totales) ×100",meta:100,actual:60.14,unit:"%",inv:false,ch:[{m:"Mar",v:60.14}],info:"685 conciliadas de 1139 totales al cierre (60.14%). Meta 100%. NO CUMPLE.",
+desglose:[{area:"Ventas",valor:74.3},{area:"Compras",valor:58.6}],
+resumen:"Ventas: 81/109 conciliadas (74.3%). Compras: 604/1030 conciliadas (58.6%). Mayor brecha en Compras: 426 cuentas sin conciliar al cierre."},
+{id:"ro",name:"Reportes Oportunos",objective:"Entrega oportuna de reportes",formula:"(#Reportes a tiempo / #Reportes requeridos) ×100",meta:100,actual:0,unit:"%",inv:false,info:"Sin datos registrados. Pendiente de carga."}
 ]},
 {id:"jrrhh",puesto:"Jefe de RRHH",area:"Recursos Humanos",indicadores:[
 {id:"cl",name:"Cumpl. SUNAFIL",objective:"Requisitos legales",formula:"%",meta:100,actual:0,unit:"%",inv:false,info:"Sin evaluación."},
@@ -358,6 +369,33 @@ function det(ind,c){
   if(ind.detCuentas){h+=`<table class="dt"><thead><tr><th>Cuenta</th><th>Descripción</th><th>Glosa</th><th>Estado</th></tr></thead><tbody>`;ind.detCuentas.forEach(d=>{h+=`<tr><td><b>${d.c}</b></td><td>${d.d}</td><td>${d.g}</td><td><span class="pill ${d.s==='OK'?'p-ok':'p-fl'}">${d.s}</span></td></tr>`});h+='</tbody></table>'}
   if(ind.detalle){h+=`<table class="dt"><thead><tr><th>Área</th><th>Trabajador</th><th>Puntaje</th><th>Nivel</th></tr></thead><tbody>`;ind.detalle.forEach(d=>{const cl=d.n==='Excelente'?'p-ok':d.n==='Bueno'?'p-if':'p-fl';h+=`<tr><td>${d.area}</td><td>${d.t}</td><td><b>${d.p.toFixed(1)}%</b></td><td><span class="pill ${cl}">${d.n}</span></td></tr>`});h+='</tbody></table>'}
   if(ind.info)h+=`<p class="ib" style="border-left-color:${c}">${ind.info}</p>`;
+  // Distribution bars
+  if(ind.distrib){
+    h+=`<div style="margin-top:12px"><div style="font-size:.72rem;font-weight:700;color:var(--text);margin-bottom:8px;display:flex;align-items:center;gap:6px"><span style="display:inline-block;width:3px;height:12px;border-radius:2px;background:${c}"></span>Distribución de Registros</div>`;
+    const mx=Math.max(...ind.distrib.map(d=>d.cant));
+    ind.distrib.forEach((d,i)=>{
+      const cl=i===0?G:PAL[(i+3)%PAL.length];
+      const w=mx?d.cant/mx*100:0;
+      h+=`<div style="margin-bottom:6px"><div style="display:flex;justify-content:space-between;font-size:.66rem;margin-bottom:2px"><span style="font-weight:500">${d.rango}</span><span style="color:var(--muted);font-weight:700">${d.cant} (${d.pct}%)</span></div><div style="height:14px;background:var(--bg);border-radius:8px"><div style="height:100%;width:${w}%;background:${cl};border-radius:8px;transition:.6s"></div></div></div>`;
+    });
+    h+='</div>';
+  }
+  // Error detail table
+  if(ind.errDet){
+    h+=`<div style="margin-top:12px"><div style="font-size:.72rem;font-weight:700;color:var(--text);margin-bottom:8px;display:flex;align-items:center;gap:6px"><span style="display:inline-block;width:3px;height:12px;border-radius:2px;background:${R}"></span>Detalle de Errores (${ind.errDet.length})</div>`;
+    h+=`<table class="dt"><thead><tr><th>Mes</th><th>Fecha</th><th>Documento</th><th>Razón Social</th><th>Err.</th></tr></thead><tbody>`;
+    ind.errDet.forEach(e=>{h+=`<tr><td><span class="pill p-if">${e.mes}</span></td><td>${e.fecha}</td><td><b>${e.doc}</b></td><td>${e.razon}</td><td style="color:${R};font-weight:800">${e.err}</td></tr>`});
+    h+='</tbody></table></div>';
+  }
+  // Non-conciliated entries
+  if(ind.noConc){
+    h+=`<div style="margin-top:12px"><div style="font-size:.72rem;font-weight:700;color:var(--text);margin-bottom:8px;display:flex;align-items:center;gap:6px"><span style="display:inline-block;width:3px;height:12px;border-radius:2px;background:${R}"></span>Operaciones No Conciliadas (${ind.noConc.length})</div>`;
+    h+=`<table class="dt"><thead><tr><th>Fecha</th><th>Operación</th><th>Observación</th><th>Monto</th></tr></thead><tbody>`;
+    ind.noConc.forEach(n=>{h+=`<tr><td>${n.fecha}</td><td><b>${n.op}</b></td><td><span class="pill p-fl">${n.ref}</span></td><td style="font-weight:700">S/ ${n.monto.toLocaleString()}</td></tr>`});
+    h+='</tbody></table></div>';
+  }
+  // Resumen analítico
+  if(ind.resumen) h+=`<div style="margin-top:10px;padding:10px 14px;background:linear-gradient(135deg,rgba(67,97,238,.04),rgba(255,159,67,.04));border-radius:10px;font-size:.74rem;color:var(--text);border-left:4px solid ${c}"><b style="font-size:.65rem;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)">Análisis</b><br>${ind.resumen}</div>`;
   // Line chart trend
   const pts=ind.ch||(ind.actual>0?[{m:"Mar",v:ind.actual}]:null);
   if(pts&&pts.length>0){
